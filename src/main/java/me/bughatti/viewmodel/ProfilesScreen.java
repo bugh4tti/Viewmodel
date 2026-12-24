@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 
 public class ProfilesScreen extends Screen {
     private static final int MAX = 6;
+    static Screen parent;
 
     public ProfilesScreen() {
         super(Component.literal("Perfiles de Viewmodel"));
@@ -50,8 +51,13 @@ public class ProfilesScreen extends Screen {
     }
 
     @Override
+    public void onClose() {
+        minecraft.setScreen(parent);
+    }
+
+    @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        // Sin fondo para poder ver la mano
+        if (minecraft.level == null) super.renderBackground(g, mouseX, mouseY, delta);
     }
 
     @Override
