@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "name": "Viewmodel",
   "environment": "client",
-  "entrypoints": { "client": ["me.bughatti.viewmodel.ViewmodelClient"] },
+  "entrypoints": {
+    "client": ["me.bughatti.viewmodel.ViewmodelClient"],
+    "modmenu": ["me.bughatti.viewmodel.ModMenuIntegration"]
+  },
   "mixins": ["viewmodel.mixins.json"],
   "depends": { "minecraft": "1.21.9", "java": ">=21", "fabricloader": ">=0.17.2", "fabric-api": "*" }
 }
