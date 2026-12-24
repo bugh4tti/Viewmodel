@@ -13,9 +13,12 @@ public class ViewmodelClient implements ClientModInitializer {
         Profiles.load();
         KeyMapping key = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "Abrir Viewmodel", InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_BACKSLASH, KeyMapping.Category.MISC));
+                GLFW.GLFW_KEY_V, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (key.consumeClick()) client.setScreen(new ProfilesScreen());
+            while (key.consumeClick()) {
+                ProfilesScreen.parent = null;
+                client.setScreen(new ProfilesScreen());
+            }
         });
     }
 }
