@@ -1,16 +1,14 @@
 package me.bughatti.viewmodel;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Locale;
 
-public class EditScreen extends Screen {
+public class EditScreen extends ProfilesScreen {
     private static final String[] NAMES = {"Posición X", "Posición Y", "Posición Z",
             "Rotación X", "Rotación Y", "Rotación Z", "Escala mano", "Tamaño ítem", "Velocidad golpe"};
     private static final float[] MIN = {-1, -1, -1, -180, -180, -180, 0.2f, 0.2f, 0.25f};
@@ -45,7 +43,7 @@ public class EditScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal((page == 1 ? "§a" : "") + "Ítem y golpe"),
                 b -> openPage(1)).bounds(60, 20, 86, 18).build());
         for (int i = first(); i <= last(); i++) {
-            addRenderableWidget(new Slider(i, 42 + (i - first()) * 20));
+            addRenderableWidget(new Slider(i, 42 + (i - first()) * 20, i == selected));
         }
         addRenderableWidget(Button.builder(Component.literal("Restablecer"), b -> {
             Profiles.active().v = new float[]{0, 0, 0, 0, 0, 0, 1, 1, 1};
@@ -63,6 +61,7 @@ public class EditScreen extends Screen {
             selected += key == GLFW.GLFW_KEY_UP ? -1 : 1;
             if (selected < first()) selected = last();
             if (selected > last()) selected = first();
+            rebuildWidgets();
             return true;
         }
         if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_RIGHT) {
@@ -83,35 +82,21 @@ public class EditScreen extends Screen {
         minecraft.setScreen(new ProfilesScreen());
     }
 
-    @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-    }
-
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
-        g.text(font, title, 8, 8, 0xFFFFFFFF);
-        g.text(font, "§e>", 1, 48 + (selected - first()) * 20, 0xFFFFFFFF);
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
-
     private static class Slider extends AbstractSliderButton {
         private final int index;
+        private final boolean marked;
 
-        Slider(int index, int y) {
+        Slider(int index, int y, boolean marked) {
             super(8, y, 130, 20, Component.empty(),
                     (Profiles.active().v[index] - MIN[index]) / (MAX[index] - MIN[index]));
             this.index = index;
+            this.marked = marked;
             updateMessage();
         }
 
         @Override
         protected void updateMessage() {
-            setMessage(Component.literal(NAMES[index] + ": "
+            setMessage(Component.literal((marked ? "§e> " : "") + NAMES[index] + ": "
                     + String.format(Locale.ROOT, "%.2f", Profiles.active().v[index])));
         }
 
