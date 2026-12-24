@@ -1,6 +1,6 @@
 package me.bughatti.viewmodel;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -8,10 +8,13 @@ import net.minecraft.network.chat.Component;
 
 public class ProfilesScreen extends Screen {
     private static final int MAX = 6;
-    static Screen parent;
 
     public ProfilesScreen() {
         super(Component.literal("Perfiles de Viewmodel"));
+    }
+
+    protected ProfilesScreen(Component title) {
+        super(title);
     }
 
     @Override
@@ -51,19 +54,14 @@ public class ProfilesScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
-        minecraft.setScreen(parent);
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        // Sin fondo para poder ver la mano
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        if (minecraft.level == null) super.renderBackground(g, mouseX, mouseY, delta);
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
-        g.drawString(font, title, 8, 8, 0xFFFFFFFF);
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(g, mouseX, mouseY, delta);
+        g.text(font, title, 8, 8, 0xFFFFFFFF);
     }
 
     @Override
